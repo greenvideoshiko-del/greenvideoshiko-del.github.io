@@ -3,33 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ATHAR أثر | الصفحة اتنقلت</title>
+<title>ATHAR أثر | بنحوّلك للموقع</title>
 <meta name="robots" content="noindex, follow">
-<script>
-(function(){
-  var known = ["real-estate/","restaurants/","clinics/","links.html"];
-  var p = location.pathname.replace(/^\/+/,"");
-  for (var i=0;i<known.length;i++){
-    if (p === known[i] || p === known[i].replace(/\/$/,"")) {
-      location.replace("https://greenvideoshiko-del.github.io/ATHAR-/" + known[i]);
-      return;
-    }
-  }
-})();
-</script>
 <style>
 :root{--navy:#0D1B2D;--gold:#D4AF37;--gold-l:#E8C86A}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 0%,rgba(212,175,55,.14),transparent 55%),var(--navy);color:#F7F2E6;font-family:"Noto Sans Arabic",system-ui,sans-serif;text-align:center;padding:24px}
 h1{margin:0 0 10px;font-size:20px;color:var(--gold-l)}
 p{margin:0 0 16px;font-size:14px;line-height:1.9;color:#C9D3E0}
 a.btn{display:inline-block;padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,var(--gold-l),var(--gold));color:var(--navy);font-weight:800;text-decoration:none}
+.spin{width:34px;height:34px;margin:0 auto 18px;border-radius:50%;border:3px solid rgba(212,175,55,.25);border-top-color:var(--gold);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div>
-<h1>الصفحة دي مش موجودة هنا</h1>
-<p>الموقع كله على العنوان الجديد.</p>
-<a class="btn" href="https://greenvideoshiko-del.github.io/ATHAR-/">روح على موقع أثر · Go to ATHAR</a>
+<div id="moving">
+  <div class="spin"></div>
+  <h1>بنجهّز الصفحة…</h1>
+  <p>الموقع كله على العنوان الجديد، بنحوّلك دلوقتي.</p>
 </div>
+<div id="fallback" hidden>
+  <h1>الصفحة دي مش موجودة هنا</h1>
+  <p>الموقع كله على العنوان الجديد.</p>
+  <a class="btn" id="go" href="https://greenvideoshiko-del.github.io/ATHAR-/">روح على موقع أثر · Go to ATHAR</a>
+</div>
+<script>
+(function(){
+  var BASE = "https://greenvideoshiko-del.github.io/ATHAR-/";
+  var go = document.getElementById("go"),
+      fb = document.getElementById("fallback"),
+      mv = document.getElementById("moving");
+  function showFallback(url){
+    if (url) { go.href = url; }
+    if (mv) { mv.hidden = true; }
+    if (fb) { fb.hidden = false; }
+  }
+  var path = "";
+  try { path = decodeURI(location.pathname).replace(/^\/+/, ""); }
+  catch (e) { path = location.pathname.replace(/^\/+/, ""); }
+  var target = BASE + path + location.search + location.hash;
+  if (path.indexOf("ATHAR-") === 0) { showFallback(target); return; }
+  go.href = target;
+  setTimeout(function(){ showFallback(target); }, 1500);
+  try { location.replace(target); }
+  catch (e) { showFallback(target); }
+})();
+</script>
 </body>
 </html>
